@@ -1,0 +1,22 @@
+Commit: 19e6fd2 - fix: check candidateDate for conflicts in recurring bookings
+Command: node --test
+Exit code: 0
+
+    # Subtest: detects conflicts on later weeks of a recurring booking and asks before skipping
+    ok 15 - detects conflicts on later weeks of a recurring booking and asks before skipping
+
+# tests 28
+# suites 3
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+
+=== node scripts/find-overlaps.js (AFTER fix) ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)

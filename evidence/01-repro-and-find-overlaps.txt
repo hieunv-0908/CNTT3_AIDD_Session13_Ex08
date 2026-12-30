@@ -1,0 +1,15 @@
+=== REPRO: single then recurring (real server/data.db) ===
+Step 1 (Minh single 2027-03-29) 201 {"ok":true}
+Step 2 (Ha recurring from 2027-03-22, 4 weeks) 201 {"ok":true,"createdCount":4,"seriesId":"6660c299-cc8c-4054-bbb8-8dba06a29d98","dates":["2027-03-22","2027-03-29","2027-04-05","2027-04-12"]}
+
+=== REVERSED: recurring then single (temp db) ===
+Step 1 (Ha recurring from 2027-03-22, 4 weeks) 201 {"ok":true,"createdCount":4,"seriesId":"cab5f644-c65f-496a-8e97-ecb04d101061","dates":["2027-03-22","2027-03-29","2027-04-05","2027-04-12"]}
+Step 2 (Minh single 2027-03-29) 409 {"error":"Phòng đã có người đặt trong giờ này"}
+
+=== node scripts/find-overlaps.js (on real server/data.db, BEFORE fix) ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)

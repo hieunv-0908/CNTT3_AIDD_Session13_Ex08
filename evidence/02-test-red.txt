@@ -1,0 +1,26 @@
+Commit: 8687943 - test: add failing test for recurring booking overlap check
+Command: node --test
+Exit code: 1
+
+    # Subtest: detects conflicts on later weeks of a recurring booking and asks before skipping
+    not ok 15 - detects conflicts on later weeks of a recurring booking and asks before skipping
+      ---
+      duration_ms: 44.007
+      type: 'test'
+      location: 'D:\\AI-Driven\\ss13\\homework-session-13-bank\\ex08\\app\\tests\\booking.api.test.js:589:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 201
+      operator: 'strictEqual'
+
+# tests 28
+# suites 3
+# pass 27
+# fail 1
