@@ -585,4 +585,61 @@ describe('Booking API', () => {
       assert.equal(after.endTime, target.endTime);
     }
   });
+
+  it('detects conflicts on later weeks of a recurring booking and asks before skipping', async () => {
+    const single = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Minh',
+        title: 'Họp lẻ anh Minh',
+        date: '2027-03-29',
+        startTime: '09:00',
+        endTime: '10:00',
+      }),
+    });
+    assert.equal(single.status, 201);
+
+    const recurring = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Hà',
+        title: 'Họp lặp chị Hà',
+        date: '2027-03-22',
+        startTime: '09:00',
+        endTime: '10:00',
+        repeatWeekly: true,
+        weeks: 4,
+      }),
+    });
+    assert.equal(recurring.status, 409);
+    assert.equal(recurring.body.partialConflict, true);
+    assert.deepEqual(recurring.body.conflictDates, ['2027-03-29']);
+    assert.deepEqual(recurring.body.availableDates, ['2027-03-22', '2027-04-05', '2027-04-12']);
+
+    const confirmed = await api('/api/bookings', {
+      method: 'POST',
+      body: JSON.stringify({
+        roomId: 1,
+        owner: 'Hà',
+        title: 'Họp lặp chị Hà',
+        date: '2027-03-22',
+        startTime: '09:00',
+        endTime: '10:00',
+        repeatWeekly: true,
+        weeks: 4,
+        skipConflicts: true,
+      }),
+    });
+    assert.equal(confirmed.status, 201);
+    assert.equal(confirmed.body.createdCount, 3);
+    assert.deepEqual(confirmed.body.dates, ['2027-03-22', '2027-04-05', '2027-04-12']);
+
+    const allOn29 = (await api('/api/bookings')).body.filter(
+      (b) => b.roomId === 1 && b.date === '2027-03-29' && b.status === 'booked',
+    );
+    assert.equal(allOn29.length, 1);
+    assert.equal(allOn29[0].owner, 'Minh');
+  });
 });
